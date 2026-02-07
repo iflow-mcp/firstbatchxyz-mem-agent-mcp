@@ -160,7 +160,7 @@ async def use_memory_agent(question: str, ctx: Context) -> str:
         return f"agent_error: {type(exc).__name__}: {exc}"
 
 
-if __name__ == "__main__":
+def main():
     # Configure transport from environment; default to stdio when run by a client
     transport = os.getenv("MCP_TRANSPORT", "stdio").strip().lower()
 
@@ -189,3 +189,5 @@ if __name__ == "__main__":
         mcp.run(transport="stdio")
 
 
+if __name__ == "__main__":
+    main()

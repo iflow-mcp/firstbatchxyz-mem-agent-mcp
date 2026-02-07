@@ -1,20 +1,36 @@
 [project]
-name = "mem-agent-mcp"
+name = "iflow-mcp_firstbatchxyz-mem-agent-mcp"
 version = "0.1.0"
 description = "Top-level workspace aggregating agent and mcp_server"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
-    "agent",
-    "mcp-server",
     "rich>=13.7.0",
+    "openai",
+    "pydantic>=2.0.0",
+    "python-dotenv",
+    "aiofiles",
+    "jinja2",
+    "black",
+    "huggingface-hub>=0.34.3",
+    "transformers>4.51.0,<4.54.0",
+    "fastmcp",
+    "pygments>=2.19.2",
+    "fastapi",
+    "uvicorn",
+    "sse-starlette",
 ]
 
-[tool.uv.workspace]
-members = ["agent", "mcp_server"]
+[project.scripts]
+mem-agent-mcp = "mcp_server.server:main"
 
-[tool.uv.sources]
-agent = { workspace = true }
-"mcp-server" = { workspace = true }
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
 
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent*", "mcp_server*"]
 
+[tool.setuptools.package-data]
+"*" = ["*.txt"]
